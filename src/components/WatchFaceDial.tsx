@@ -492,25 +492,36 @@ export const WatchFaceDial: React.FC<WatchFaceDialProps> = ({
         ? `1px solid ${effectivePalette.muted}`
         : '1px solid transparent';
 
+    const slotStyle: React.CSSProperties = {
+      ...positionStyle,
+      border: borderStyle,
+      backgroundColor:
+        isCustomize && isSelected
+          ? effectivePalette.isLight
+            ? 'rgba(0,0,0,0.06)'
+            : 'rgba(255,255,255,0.07)'
+          : 'transparent',
+      padding: slot === 'top' || slot === 'bottom' ? '6px 12px' : '6px 8px',
+    };
+
+    if (!interactive) {
+      return (
+        <div
+          className="pointer-events-none absolute flex items-center justify-center rounded-2xl"
+          style={slotStyle}
+        >
+          {content}
+        </div>
+      );
+    }
+
     return (
       <button
         type="button"
         onClick={handleClick}
         aria-label={`${slot} complication: ${COMPLICATION_META[type].label}`}
-        className={`absolute flex items-center justify-center rounded-2xl transition-all duration-150 focus-visible:outline-none ${
-          interactive ? 'cursor-pointer hover:scale-[1.03] active:scale-[0.97]' : 'pointer-events-none'
-        }`}
-        style={{
-          ...positionStyle,
-          border: borderStyle,
-          backgroundColor:
-            isCustomize && isSelected
-              ? effectivePalette.isLight
-                ? 'rgba(0,0,0,0.06)'
-                : 'rgba(255,255,255,0.07)'
-              : 'transparent',
-          padding: slot === 'top' || slot === 'bottom' ? '6px 12px' : '6px 8px',
-        }}
+        className="absolute flex cursor-pointer items-center justify-center rounded-2xl transition-all duration-150 hover:scale-[1.03] active:scale-[0.97] focus-visible:outline-none"
+        style={slotStyle}
       >
         {content}
       </button>

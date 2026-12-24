@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Monodot Paper</string>
+    <string name="config_theme_name">Surface Finish</string>
+    <string name="theme_obsidian">AMOLED Obsidian</string>
+    <string name="theme_eink_paper">E-Ink Paper</string>
+    <string name="theme_warm_bone">Warm Bone</string>
+    <string name="theme_slate_paper">Slate E-Paper</string>
+    <string name="config_seconds_ring">Seconds Dot Ring</string>
+    <string name="slot_top_name">Top Widget</string>
+    <string name="slot_left_name">Left Widget</string>
+    <string name="slot_right_name">Right Widget</string>
+    <string name="slot_bottom_name">Bottom Widget</string>
+</resources>

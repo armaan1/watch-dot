@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="450dp"
+    android:height="450dp"
+    android:viewportWidth="450"
+    android:viewportHeight="450">
+
+    <!-- True-black AMOLED circular dial -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M225,0 A225,225 0 1,1 224.99,0 Z" />
+
+    <!-- Subtle outer bezel ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF2A2A28"
+        android:strokeWidth="4"
+        android:pathData="M225,18 A207,207 0 1,1 224.99,18 Z" />
+
+    <!-- Quarter index dots -->
+    <path android:fillColor="#FFF5F5F1" android:pathData="M225,24 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path android:fillColor="#FFF5F5F1" android:pathData="M426,225 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path android:fillColor="#FFF5F5F1" android:pathData="M225,426 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path android:fillColor="#FFF5F5F1" android:pathData="M24,225 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+
+    <!-- Signal red accent dot -->
+    <path android:fillColor="#FFE63928" android:pathData="M225,204 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+    <path android:fillColor="#FFE63928" android:pathData="M225,246 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+
+    <!-- Minimal monochrome dot-block digits silhouette (10 : 09) -->
+    <path android:fillColor="#FFF5F5F1" android:pathData="M112,188 h14 v74 h-14 z" />
+    <path android:fillColor="#FFF5F5F1" android:pathData="M148,188 h46 v74 h-46 z M162,202 v46 h18 v-46 z" />
+    <path android:fillColor="#FFF5F5F1" android:pathData="M256,188 h46 v74 h-46 z M270,202 v46 h18 v-46 z" />
+    <path android:fillColor="#FFF5F5F1" android:pathData="M316,188 h46 v74 h-46 v-14 h32 v-18 h-32 z M330,202 v16 h18 v-16 z" />
+</vector>
