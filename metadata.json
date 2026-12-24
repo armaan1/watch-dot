@@ -1,0 +1,6 @@
+{
+  "name": "Monodot Watch Studio",
+  "description": "Minimalist E-Ink paper and dot-matrix monochrome watch face simulator and One UI 9 customization studio for Samsung Galaxy Watch 7.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

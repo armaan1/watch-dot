@@ -1,0 +1,211 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+    --font-dot: "Doto", "JetBrains Mono", monospace;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Studio Paper Light Palette */
+    --studio-bg: #ebe8e1;
+    --studio-surface: #f4f2ed;
+    --studio-surface-elevated: #e1ddd3;
+    --studio-border: rgba(20, 20, 19, 0.1);
+    --studio-ink: #141413;
+    --studio-ink-muted: #5a5953;
+    --studio-accent: #d93829;
+  }
+
+  .dark {
+    /* Studio OLED Dark Palette */
+    --studio-bg: #08080a;
+    --studio-surface: #111114;
+    --studio-surface-elevated: #18181d;
+    --studio-border: rgba(245, 245, 243, 0.09);
+    --studio-ink: #f4f4f0;
+    --studio-ink-muted: #9a9992;
+    --studio-accent: #e63928;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--studio-bg);
+    color: var(--studio-ink);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--studio-bg);
+    color: var(--studio-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.font-dot {
+  font-family: var(--font-dot);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile E-Ink paper micro-grain overlay */
+.eink-grain {
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.065) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(255, 255, 255, 0.05) 0.75px, transparent 0.75px);
+  background-size: 3px 3px;
+  background-position: 0 0, 1.5px 1.5px;
+}
+
+.eink-grain-light {
+  background-image:
+    radial-gradient(rgba(20, 18, 12, 0.09) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(255, 255, 250, 0.14) 0.75px, transparent 0.75px);
+  background-size: 3px 3px;
+  background-position: 0 0, 1.5px 1.5px;
+}
+
+/* Authentic E-Ink full/partial waveform refresh flash */
+@keyframes eink-flash {
+  0% {
+    opacity: 0;
+    filter: invert(0);
+  }
+  20% {
+    opacity: 0.92;
+  }
+  45% {
+    opacity: 0.25;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-eink-flash {
+  animation: eink-flash 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle heart pulse dot strictly for active watch-face live BPM readout */
+@keyframes hr-beat {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  18% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+  36% {
+    transform: scale(0.96);
+    opacity: 0.78;
+  }
+  52% {
+    transform: scale(1.1);
+    opacity: 0.95;
+  }
+}
+
+.animate-hr-beat {
+  animation: hr-beat var(--hr-duration, 833ms) ease-in-out infinite;
+}
+
+/* Watch face settle transition */
+@keyframes dial-settle {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-dial-settle {
+  animation: dial-settle 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom tactile monochrome range input */
+input[type="range"].mono-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].mono-slider:focus-visible {
+  outline: 2px solid var(--studio-ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+input[type="range"].mono-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(128, 128, 122, 0.28);
+}
+
+input[type="range"].mono-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--studio-ink);
+  border: 2px solid var(--studio-bg);
+  margin-top: -8px;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].mono-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].mono-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(128, 128, 122, 0.28);
+}
+
+input[type="range"].mono-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--studio-ink);
+  border: 2px solid var(--studio-bg);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hide scrollbars cleanly for horizontal preset rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-eink-flash,
+  .animate-hr-beat,
+  .animate-dial-settle {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
